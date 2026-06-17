@@ -25,9 +25,9 @@ Dengan hormat,
 Berdasarkan informasi yang saya peroleh , saya mengetahui bahwa ${company} sedang membuka lowongan untuk posisi ${pos}. Sehubungan dengan itu, saya bermaksud untuk mengajukan lamaran pekerjaan untuk posisi tersebut.
 
 Perkenalkan, saya:
-• Nama: Kevin A. Marpaung
-• Pendidikan:S1 Informatika
-• Alamat Domisili: Jl. Sutomo, Sungai Harapan, Kec. Sekupang, Kota Batam, Kepulauan Riau
+• Nama            : Kevin A. Marpaung
+• Pendidikan      :S1 Informatika
+• Alamat Domisili : Jl. Sutomo, Sungai Harapan, Kec. Sekupang, Kota Batam, Kepulauan Riau
 
 Dengan keterampilan dan dedikasi yang saya miliki, saya yakin dapat memberikan kontribusi positif bagi ${company}. Sebagai bahan pertimbangan, bersama surat ini saya lampirkan dokumen berikut:
 
