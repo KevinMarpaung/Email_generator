@@ -14,26 +14,36 @@ export default function CoverLetterGenerator() {
 
   const generateEmailContent = () => {
     const company = companyName || "[Nama Perusahaan]";
-    const pos = position || "[Posisi yang Dilamar]";
+    const pos = position || "[Nama Posisi]";
 
-    return `Subjek: Lamaran untuk Posisi ${pos}
+    return `Kepada Yth.
+HRD ${company}
+Di Tempat.
 
-Yth. HRD ${company},
+Dengan hormat,
 
-Perkenalkan, saya Kevin A. Marpaung, lulusan Teknik Informatika dari Universitas Samudra. Melalui email ini, saya bermaksud melamar posisi ${pos} di ${company}.
+Berdasarkan informasi yang saya peroleh , saya mengetahui bahwa ${company} sedang membuka lowongan untuk posisi ${pos}. Sehubungan dengan itu, saya bermaksud untuk mengajukan lamaran pekerjaan untuk posisi tersebut.
 
-Saya memiliki pengalaman di bidang IT Support serta keterampilan dalam pengembangan web (seperti React.js dan MySQL). Saya yakin kualifikasi dan pengalaman yang saya miliki dapat berkontribusi dengan baik untuk tim IT di perusahaan Bapak/Ibu.
+Perkenalkan, saya:
+• Nama: Kevin A. Marpaung
+• Pendidikan:S1 Informatika
+• Alamat Domisili: Jl. Sutomo, Sungai Harapan, Kec. Sekupang, Kota Batam, Kepulauan Riau
 
-Sebagai bahan pertimbangan, saya telah melampirkan Curriculum Vitae (CV) pada email ini.
+Dengan keterampilan dan dedikasi yang saya miliki, saya yakin dapat memberikan kontribusi positif bagi ${company}. Sebagai bahan pertimbangan, bersama surat ini saya lampirkan dokumen berikut:
 
-Terima kasih banyak atas waktu dan perhatiannya. Saya menantikan kabar baik dari Bapak/Ibu.
+• Curriculum Vitae (CV)
+
+Saya sangat berharap dapat diberikan kesempatan untuk mengikuti proses seleksi lebih lanjut seperti test atau wawancara agar dapat menjelaskan lebih rinci mengenai potensi dan kemampuan yang saya miliki.
+
+Atas perhatian dan kesempatan yang diberikan, saya ucapkan terima kasih.
+
 
 Hormat saya,
 
-Kevin A. Marpaung +62 83165307131
-Batam, Kepulauan Riau
 
-Kepada yang Terhormat,`;
+Kevin A. Marpaung 
+kmarpaung430@gmail.com
++6283165307131`;
   };
 
   const handleCopy = async () => {
@@ -42,8 +52,9 @@ Kepada yang Terhormat,`;
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // Menyesuaikan subjek email agar otomatis mengikuti nama posisi dan perusahaan
   const subject = encodeURIComponent(
-    `Lamaran untuk Posisi ${position || "[Posisi]"} di ${companyName || "[Perusahaan]"}`,
+    `Lamaran Pekerjaan - ${position || "[Nama Posisi]"} - ${companyName || "[Nama Perusahaan]"}`,
   );
   const body = encodeURIComponent(generateEmailContent());
   const mailtoLink = `mailto:?subject=${subject}&body=${body}`;
@@ -99,7 +110,7 @@ Kepada yang Terhormat,`;
                 </Label>
                 <Input
                   id="position"
-                  placeholder="Contoh: Senior Full Stack Developer"
+                  placeholder="Contoh: Software Engineer"
                   value={position}
                   onChange={(e) => setPosition(e.target.value)}
                   className="text-base"
@@ -110,8 +121,9 @@ Kepada yang Terhormat,`;
               <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-900">
                   💡 <span className="font-medium">Tips:</span> Masukkan nama
-                  perusahaan dan posisi yang Anda lamar untuk menghasilkan email
-                  profesional yang siap dikirim.
+                  perusahaan dan posisi yang Anda lamar. Setelah menyalin teks,
+                  pastikan Anda melengkapi data diri di dalam tanda kurung siku
+                  `[...]`.
                 </p>
               </div>
             </div>
@@ -125,7 +137,7 @@ Kepada yang Terhormat,`;
               </h2>
 
               {/* Email Preview Content */}
-              <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200 flex-1 overflow-auto max-h-96">
+              <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200 flex-1 overflow-auto max-h-[500px]">
                 <div className="whitespace-pre-wrap text-sm sm:text-base text-gray-800 font-sans leading-relaxed">
                   {generateEmailContent()}
                 </div>
